@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My D-Day - Keepsakes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+        "colors": {
+            "background": "#f7f9fb",
+            "tertiary-container": "#bae6fd",
+            "inverse-surface": "#0b0f10",
+            "surface-container-low": "#f0f4f7",
+            "inverse-on-surface": "#9a9d9f",
+            "surface-tint": "#675788",
+            "on-secondary-fixed": "#543649",
+            "primary-fixed": "#dac5ff",
+            "primary-fixed-dim": "#cbb8f0",
+            "surface-variant": "#dce4e8",
+            "on-background": "#2c3437",
+            "tertiary-dim": "#2c586b",
+            "tertiary-fixed": "#bae6fd",
+            "surface-container": "#eaeff2",
+            "on-surface-variant": "#596064",
+            "error-dim": "#6b0221",
+            "on-tertiary-fixed": "#124255",
+            "secondary-fixed-dim": "#f4c8e1",
+            "primary-container": "#dac5ff",
+            "on-primary": "#fdf7ff",
+            "surface-container-highest": "#dce4e8",
+            "primary-dim": "#5b4b7b",
+            "secondary-container": "#ffd8ed",
+            "inverse-primary": "#dac5ff",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed": "#ffd8ed",
+            "secondary-dim": "#6a495e",
+            "secondary": "#77556a",
+            "tertiary-fixed-dim": "#acd8ef",
+            "error-container": "#f97386",
+            "outline": "#747c80",
+            "surface-container-high": "#e3e9ed",
+            "on-secondary": "#fff7f8",
+            "tertiary": "#396478",
+            "on-secondary-container": "#68485c",
+            "outline-variant": "#acb3b7",
+            "on-primary-container": "#4d3d6d",
+            "primary": "#675788",
+            "surface-dim": "#d4dbdf",
+            "on-error": "#fff7f7",
+            "error": "#a8364b",
+            "on-surface": "#2c3437",
+            "on-tertiary": "#f3faff",
+            "surface": "#f7f9fb"
+        },
+        "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+        },
+        "fontFamily": {
+            "headline": ["Plus Jakarta Sans"],
+            "body": ["Plus Jakarta Sans"],
+            "label": ["Plus Jakarta Sans"]
+        }
+        },
+    },
+}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col relative w-full overflow-x-hidden">
+
+<!-- ======================= -->
+<!-- VIEW MAIN: LIST SCREEN  -->
+<!-- ======================= -->
+<div id="view-main" class="w-full flex-1 flex flex-col transition-all duration-300">
+    <header class="flex justify-between items-center px-6 py-4 w-full sticky top-0 z-40 bg-background/90 backdrop-blur-md">
+        <div class="flex flex-col">
+            <h1 class="text-2xl font-extrabold text-primary font-headline tracking-tight">My D-Day</h1>
+            <p id="headerDate" class="text-[10px] font-bold uppercase tracking-widest text-on-surface opacity-60">Monday, October 14</p>
+        </div>
+        <div class="flex gap-4">
+            <button class="hover:bg-surface-container-low transition-all active:scale-95 duration-200 ease-in-out p-2 rounded-full">
+                <span class="material-symbols-outlined text-primary">calendar_today</span>
+            </button>
+            <button class="hover:bg-surface-container-low transition-all active:scale-95 duration-200 ease-in-out p-2 rounded-full">
+                <span class="material-symbols-outlined text-primary">settings</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-6 pt-4 pb-32 space-y-6 w-full flex-1">
+        <!-- Hero Featured Card (Closest Event) -->
+        <section id="heroCardContainer" class="relative group cursor-pointer active:scale-[0.98] transition-transform">
+            <!-- Populated by JS -->
+        </section>
+
+        <!-- Dynamic Grid / Vertical List -->
+        <div id="ddayGridList" class="grid grid-cols-1 gap-6">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Section Background Image / Decorative -->
+        <div class="w-full h-48 rounded-lg overflow-hidden relative my-8">
+            <img alt="Scenic Background" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA72fOlQTkXtD4_9JJcqeIEPOTkaZZb4ypOv3ph_aVltkXM8IC2L28-OVaRGdxTn_boeMeq-5o3mGEm-T9AP65RXHTymD2szzwo7DSvmMNGkGmUwdVRC_cxjYtlauyB9AYHGWo3Q0lHfx5nBGhqe6TUR099mIu9ruAG3NTayMPXRYEi9Eq3Km20umHxAFXpjvOdgEuQnxg-3mYgpWApztB8iZWjxXG7sP6gQ9CYrf0gPbzr7-gQ0lcY2sjOmOnGECVPNbvzLK8ssL-_"/>
+            <div class="absolute inset-0 bg-primary/20 backdrop-blur-[2px] flex items-center justify-center">
+                <p class="text-white text-lg font-bold tracking-tight px-6 text-center italic">"Time you enjoy wasting is not wasted time."</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Contextual Floating Action Button -->
+    <button id="addEventFab" class="fixed bottom-24 right-6 w-16 h-16 rounded-full glass-fab text-white shadow-xl flex items-center justify-center z-[60] active:scale-90 transition-transform duration-300 hover:scale-105">
+        <span class="material-symbols-outlined text-3xl">add</span>
+    </button>
+
+    <!-- BottomNavBar -->
+    <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 backdrop-blur-xl rounded-t-[32px] shadow-[0_-20px_40px_rgba(44,52,55,0.06)]">
+        <a class="flex flex-col items-center justify-center bg-primary-container/20 text-primary rounded-full px-6 py-2 transition-opacity active:scale-90 duration-300 cursor-pointer">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+            <span class="font-label text-[10px] font-bold uppercase tracking-widest mt-1">Keepsakes</span>
+        </a>
+        <a id="navAddEventBtn" class="flex flex-col items-center justify-center text-on-surface opacity-40 px-6 py-2 hover:opacity-100 transition-opacity active:scale-90 duration-300 cursor-pointer">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span class="font-label text-[10px] font-bold uppercase tracking-widest mt-1">New</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface opacity-40 px-6 py-2 hover:opacity-100 transition-opacity active:scale-90 duration-300 cursor-pointer">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-label text-[10px] font-bold uppercase tracking-widest mt-1">Profile</span>
+        </a>
+    </nav>
+</div>
+
+
+<!-- ======================= -->
+<!-- VIEW ADD: NEW EVENT     -->
+<!-- ======================= -->
+<div id="view-add" class="hidden absolute top-0 left-0 w-full min-h-screen bg-background z-[100] flex flex-col">
+    <header class="flex justify-between items-center px-6 py-6 w-full sticky top-0 bg-background/80 backdrop-blur-lg">
+        <button id="addBackBtn" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container transition-all active:scale-95 duration-200">
+            <span class="material-symbols-outlined text-on-surface">arrow_back</span>
+        </button>
+        <h1 class="text-xl font-extrabold tracking-tight text-primary">New Event</h1>
+        <div class="w-10"></div>
+    </header>
+
+    <main class="flex-1 px-6 pb-32 max-w-2xl mx-auto w-full">
+        <!-- Event Name Input Section -->
+        <section class="mt-8">
+            <label class="font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant ml-4 mb-2 block">The Occasion</label>
+            <div class="bg-surface-container-high rounded-lg px-6 py-4 focus-within:ring-2 ring-primary/20 transition-all">
+                <input id="newEventName" class="w-full bg-transparent border-none focus:ring-0 p-0 text-lg font-semibold text-on-surface placeholder:text-outline-variant outline-none" placeholder="What is the occasion?" type="text"/>
+            </div>
+        </section>
+
+        <!-- Date Picker Section -->
+        <section class="mt-10">
+            <div class="flex justify-between items-end mb-4 px-4">
+                <label class="font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Select Date</label>
+                <span id="calendarMonthYear" class="text-sm font-bold text-primary"></span>
+            </div>
+            <div class="bg-surface-container-lowest rounded-lg p-6 shadow-[0_20px_40px_rgba(44,52,55,0.06)]">
+                <div class="grid grid-cols-7 gap-2 text-center mb-2">
+                    <div class="text-[10px] font-bold text-outline-variant">S</div>
+                    <div class="text-[10px] font-bold text-outline-variant">M</div>
+                    <div class="text-[10px] font-bold text-outline-variant">T</div>
+                    <div class="text-[10px] font-bold text-outline-variant">W</div>
+                    <div class="text-[10px] font-bold text-outline-variant">T</div>
+                    <div class="text-[10px] font-bold text-outline-variant">F</div>
+                    <div class="text-[10px] font-bold text-outline-variant">S</div>
+                </div>
+                <!-- Calendar Days Grid -->
+                <div id="calendarGrid" class="grid grid-cols-7 gap-y-2 text-center text-on-surface">
+                    <!-- JS populated -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Color Picker Section -->
+        <section class="mt-10">
+            <label class="font-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant ml-4 mb-4 block">Pick a Theme</label>
+            <div id="themeContainer" class="flex justify-between items-center px-4">
+                <button data-theme="purple" class="theme-btn active w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#dac5ff] ring-offset-4 ring-2 ring-primary transition-all active:scale-90"></button>
+                <button data-theme="pink" class="theme-btn w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#ffd8ed] transition-all hover:scale-110 active:scale-90"></button>
+                <button data-theme="blue" class="theme-btn w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#bae6fd] transition-all hover:scale-110 active:scale-90"></button>
+                <button data-theme="green" class="theme-btn w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#d1fae5] transition-all hover:scale-110 active:scale-90"></button>
+                <button data-theme="yellow" class="theme-btn w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#fef3c7] transition-all hover:scale-110 active:scale-90"></button>
+                <button data-theme="orange" class="theme-btn w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#ffedd5] transition-all hover:scale-110 active:scale-90"></button>
+            </div>
+        </section>
+
+        <section class="mt-12 opacity-80">
+            <div class="relative w-full h-40 rounded-lg overflow-hidden grayscale">
+                <img alt="Calendar concept" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmq3-KvYUra8e1umQoP1sn7Wtp2K8g6ED0wynD5AU1zb6ogvyNwHTCiYG7xb5HUPAFD7HMXJqSx0gRpOpufDEbZ5NeqIrGPs6I_YNdG-syR8nP67OQcqPtHayrrVnJWjdh6i_9VNmYroYV_8i5U60ThNsdGzdBWS3E017_Gf-z_4xwWD8f45BGVOF8-RBFVws8Ym6gxOyYo8qpoElNXwFgYEZfKxoP8TNW1OPz_mWQOPkvYsmVGu0JuVuS-tdrkndse3BRBxVVbKM1"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fixed bottom-0 left-0 w-full px-6 pt-12 pb-8 bg-gradient-to-t from-background via-background/90 to-transparent">
+        <div class="max-w-2xl mx-auto">
+            <button id="addBtn" class="w-full py-5 bg-gradient-to-br from-primary to-primary-dim text-on-primary rounded-full font-bold text-lg shadow-[0_12px_24px_rgba(103,87,136,0.3)] hover:shadow-[0_16px_32px_rgba(103,87,136,0.4)] transition-all active:scale-[0.98] duration-200">
+                Save Event
+            </button>
+        </div>
+    </footer>
+</div>
+
+
+<!-- ======================= -->
+<!-- VIEW DETAIL: SHOW D-DAY -->
+<!-- ======================= -->
+<div id="view-detail" class="hidden absolute top-0 left-0 w-full min-h-screen bg-background z-[100] flex flex-col overflow-y-auto">
+    <header class="flex justify-between items-center px-6 py-6 w-full sticky top-0 z-50 bg-background/90 backdrop-blur-md">
+        <button id="detailBackBtn" class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-all active:scale-95 duration-200 shadow-sm">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <div class="flex gap-3">
+            <button id="detailDeleteBtn" class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-lowest text-error hover:bg-error-container/20 transition-all active:scale-95 duration-200 shadow-sm">
+                <span class="material-symbols-outlined">delete</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="px-6 pb-32 max-w-2xl mx-auto w-full">
+        <section class="mt-8 text-center flex flex-col items-center">
+            <div class="relative w-full aspect-square max-w-sm mb-10 flex items-center justify-center">
+                <div class="absolute inset-0 bg-primary-container/20 rounded-full blur-3xl opacity-60"></div>
+                <div class="relative flex flex-col items-center w-full">
+                    <span id="detailStatusText" class="text-primary font-label text-sm uppercase tracking-[0.2em] mb-2 font-bold opacity-60">Coming Up In</span>
+                    <h1 id="detailDdayBig" class="text-[7rem] md:text-[9rem] font-black leading-none tracking-tighter text-primary-dim w-full flex justify-center text-center">
+                        D-32
+                    </h1>
+                </div>
+            </div>
+            <div class="space-y-4 w-full px-2">
+                <h2 id="detailTitle" class="text-3xl md:text-4xl font-extrabold tracking-tight text-on-surface leading-tight">Paris Summer Adventure</h2>
+                <div class="flex items-center justify-center gap-2 text-on-surface-variant font-medium mt-4">
+                    <span class="material-symbols-outlined text-lg">calendar_month</span>
+                    <p id="detailDate" class="text-lg">August 12, 2024</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="mt-16 w-full" id="progressSection">
+            <div class="bg-surface-container-low rounded-lg p-8 relative overflow-hidden countdown-shadow">
+                <div class="flex justify-between items-end mb-6">
+                    <div class="flex flex-col">
+                        <span class="text-[0.75rem] uppercase font-bold tracking-widest text-on-surface-variant mb-1">Time Elapsed</span>
+                        <span id="detailProgressText" class="text-2xl font-black text-on-surface">68%</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[0.75rem] uppercase font-bold tracking-widest text-on-surface-variant mb-1">Remaining</span>
+                        <p id="detailRemainingMessage" class="text-on-surface font-semibold italic opacity-80">Almost there!</p>
+                    </div>
+                </div>
+                <div class="h-4 w-full bg-surface-variant rounded-full overflow-hidden">
+                    <div id="detailProgressBar" class="h-full w-[68%] bg-gradient-to-r from-primary to-primary-dim rounded-full transition-all duration-1000"></div>
+                </div>
+                
+                <div class="mt-12 grid grid-cols-3 gap-2 sm:gap-4">
+                    <div class="bg-surface-container-lowest p-4 sm:p-6 rounded-DEFAULT flex flex-col items-center shadow-sm">
+                        <span id="detailStats1" class="text-2xl sm:text-3xl font-black text-primary">01</span>
+                        <span id="detailStatsLabel1" class="text-[0.6rem] font-bold uppercase tracking-widest text-outline mt-1">Months</span>
+                    </div>
+                    <div class="bg-surface-container-lowest p-4 sm:p-6 rounded-DEFAULT flex flex-col items-center shadow-sm border-2 border-primary/10">
+                        <span id="detailStats2" class="text-2xl sm:text-3xl font-black text-primary">02</span>
+                        <span id="detailStatsLabel2" class="text-[0.6rem] font-bold uppercase tracking-widest text-outline mt-1">Weeks</span>
+                    </div>
+                    <div class="bg-surface-container-lowest p-4 sm:p-6 rounded-DEFAULT flex flex-col items-center shadow-sm">
+                        <span id="detailStats3" class="text-2xl sm:text-3xl font-black text-primary">04</span>
+                        <span id="detailStatsLabel3" class="text-[0.6rem] font-bold uppercase tracking-widest text-outline mt-1">Days</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Keepsakes (Static Mocked Data for now) -->
+        <section class="mt-12 mb-8">
+            <div class="flex items-center justify-between mb-6 px-2">
+                <h3 class="text-xl font-bold tracking-tight text-on-surface">Notes & Keepsakes</h3>
+                <button class="text-primary text-sm font-bold uppercase tracking-widest hover:underline transition-all hidden">Add New</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-secondary-container p-6 rounded-lg relative group overflow-hidden countdown-shadow">
+                    <span class="material-symbols-outlined text-secondary absolute -right-2 -bottom-2 text-6xl opacity-10 group-hover:rotate-12 transition-transform">flight_takeoff</span>
+                    <p class="text-on-secondary-container font-semibold mb-2">Feeling Excited!</p>
+                    <p class="text-on-secondary-container/70 text-sm leading-relaxed">It's coming up so soon! Getting everything ready.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="fixed bottom-0 left-0 w-full px-6 pt-12 pb-8 bg-gradient-to-t from-background via-background/90 to-transparent z-50">
+        <div class="max-w-2xl mx-auto flex justify-center">
+            <button class="w-full bg-primary text-on-primary px-10 py-5 rounded-full font-bold shadow-lg flex justify-center items-center gap-3 active:scale-[0.98] transition-all hover:bg-primary-dim bg-gradient-to-br from-primary to-primary-dim">
+                <span class="material-symbols-outlined">share</span>
+                <span>Share This Countdown</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
